@@ -4,7 +4,7 @@ You can check all inbuilt types [here](https://github.com/BotulToxin/RoyalGrenad
 ## Creating a custom type
 I'm going to use WorldArgument as an example for this.
 
-Firstly, create a class which implements ````ArgumentType<World>```` and implements the ````parse(StringReader reader)```` method like so:
+Firstly, create a class which implements `ArgumentType<World>` and implements the `parse(StringReader reader)` method like so:
 ````java
 public class WorldArgumentType implements ArgumentType<World> {
 	public World parse(StringReader reader){
@@ -13,7 +13,7 @@ public class WorldArgumentType implements ArgumentType<World> {
 ````
 
 Now we first create an exception provider for unknown world names. It should look like this:
-`public static final DynamicCommandExceptionType UNKNOWN_WORLD = new DynamicCommandExceptionType(inputMessage -> new LiteralMessage("Unknown world: " + inputMessage));`
+`public static final DynamicCommandExceptionType UNKNOWN_WORLD = new DynamicCommandExceptionType(worldName -> new LiteralMessage("Unknown world: " + worldName));`
 
 And then we'll make a simple parse method where we read a world name and get the world from that, like so:
 ````java
@@ -56,7 +56,7 @@ To use the argument in commands we'll need an instance of it to use.
 
 We do this by creating a static final instance variable like so: `private static final WorldArgumentType WORLD = new WorldArgumentType();`
 
-Personally I like to create a static method which returns that value instead of using the constant directly, in this case, it would look like this:
+Personally, I like to create a static method that returns that value instead of using the constant directly, in this case, it would look like this:
 ````java
 public static WorldArgumentType world(){
 	return WORLD;
