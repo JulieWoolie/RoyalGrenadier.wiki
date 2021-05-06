@@ -45,11 +45,11 @@ public class CoolCommand extends AbstractCommand {
 	}
 
 	protected void createCommand(BrigadierCommand command){
-		command.executes(context ->{
+		command.executes(context -> { //context is CommandContext, an interface with one method, so we turn it into a lambda.
 			CommandSource sender = context.getSource();
 
 			sender.sendMessage("You look lovely!");
-			return 0;
+			return 0; //Commands must always return a value, it doesn't matter what value lol
 		})
 	}
 }
