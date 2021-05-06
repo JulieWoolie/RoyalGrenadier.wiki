@@ -57,3 +57,5 @@ public class CoolCommand extends AbstractCommand {
 }
 ````
 Now all that's left is to instantiate the class itself, which in this case is: ````new CoolCommand("coolio", plugin); ````
+
+Another example can be seen [here](https://github.com/BotulToxin/RoyalGrenadier/blob/main/src/main/java/net/forthecrown/grenadier/CommandExample.java).
