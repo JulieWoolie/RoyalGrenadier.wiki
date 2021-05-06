@@ -51,6 +51,9 @@ public CompletableFuture<Suggestions> listSuggestions(CommandContext context, Su
 	return builder.buildFuture();
 }
 ````
+
+If what you want to suggest is already a list or collection of strings, you can use `CommandSource.suggestMatching(SuggestionsBuilder, Iterable<String>)` to quickly suggest items.
+
 ##  Argument Instance
 To use the argument in commands we'll need an instance of it to use.
 
