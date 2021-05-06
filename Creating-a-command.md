@@ -1,0 +1,57 @@
+To create a command, create a class that extends AbstractCommand, specify the name of the command and the plugin creating it in the super constructor like so:
+````java
+public class CoolCommand extends AbstractCommand {
+	public CoolCommand(String name, Plugin plugin){
+		super(name, plugin);
+	}
+}
+````
+In the constructor you can also specify other attributes about the command as such:
+````java
+public class CoolCommand extends AbstractCommand {
+	public CoolCommand(String name, Plugin plugin){
+		super(name, plugin);
+
+		setPermission("command.permission");
+		setAliases("name1", "name2");
+	}
+}
+````
+To let the game know the command exists, it must be registered, which can be done by simply calling the ```` register(); ```` method like so:
+````java
+public class CoolCommand extends AbstractCommand {
+	public CoolCommand(String name, Plugin plugin){
+		super(name, plugin);
+
+		setPermission("command.permission");
+		setAliases("name1", "name2");
+		
+		register();
+	}
+}
+````
+With the constructor done, the class must implement the ```` createCommand(BrigadierCommand command)```` method, which is used to create the command logic.
+
+For example, a command which sends the sender a simple message would look like so:
+````java
+public class CoolCommand extends AbstractCommand {
+	public CoolCommand(String name, Plugin plugin){
+		super(name, plugin);
+
+		setPermission("command.permission");
+		setAliases("name1", "name2");
+		
+		register();
+	}
+
+	protected void createCommand(BrigadierCommand command){
+		command.executes(context ->{
+			CommandSource sender = context.getSource();
+
+			sender.sendMessage("You look lovely!");
+			return 0;
+		})
+	}
+}
+````
+Now all that's left is to instantiate the class itself, which in this case is: ````new CoolCommand("coolio", plugin); ````
