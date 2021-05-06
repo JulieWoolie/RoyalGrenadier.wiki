@@ -32,6 +32,8 @@ public class CoolCommand extends AbstractCommand {
 ````
 With the constructor done, the class must implement the ```` createCommand(BrigadierCommand command)```` method, which is used to create the command logic.
 
+Note that RoyalGrenadier uses a custom command sender class called [CommandSource](https://github.com/BotulToxin/RoyalGrenadier/blob/main/src/main/java/net/forthecrown/grenadier/CommandSource.java)
+
 For example, a command which sends the sender a simple message would look like so:
 ````java
 public class CoolCommand extends AbstractCommand {
