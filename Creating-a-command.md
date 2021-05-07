@@ -32,7 +32,7 @@ public class CoolCommand extends AbstractCommand {
 ````
 With the constructor done, the class must implement the ```` createCommand(BrigadierCommand command)```` method, which is used to create the command logic.
 
-Note that RoyalGrenadier uses a custom command sender class called [CommandSource](https://github.com/BotulToxin/RoyalGrenadier/blob/main/src/main/java/net/forthecrown/grenadier/CommandSource.java)
+Note that RoyalGrenadier uses a custom command sender class called [CommandSource](https://github.com/BotulToxin/RoyalGrenadier/blob/main/src/main/java/net/forthecrown/grenadier/CommandSource.java). As such checks like `CommandSource instanceof Player` will not function, use `CommandSource.asPlayer()` to get a player from the sender, this will automatically check that the sender is a player and send a message to all non player senders.
 
 For example, a command which sends the sender a simple message would look like so:
 ````java
