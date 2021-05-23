@@ -47,7 +47,7 @@ public class CoolCommand extends AbstractCommand {
 	}
 
 	protected void createCommand(BrigadierCommand command){
-		command.executes(context -> { //context is CommandContext, an interface with one method, so we turn it into a lambda.
+		command.executes(context -> { //context is CommandContext, the lambda here is the Command<S> class, with only one method: run(CommandContext<S>)
 			CommandSource sender = context.getSource();
 
 			sender.sendMessage("You look lovely!");
